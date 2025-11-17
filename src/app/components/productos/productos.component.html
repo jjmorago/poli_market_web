@@ -1,0 +1,57 @@
+<div class="container">
+  <h2>Gestión de Productos</h2>
+
+  <div *ngIf="mensaje" class="alert alert-success">{{ mensaje }}</div>
+  <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+
+  <form (ngSubmit)="crearProducto()">
+    <div class="form-group">
+      <label for="nombre">Nombre del Producto:</label>
+      <input type="text" id="nombre" [(ngModel)]="producto.nombre" name="nombre" required>
+    </div>
+
+    <div class="form-group">
+      <label for="precio">Precio Unitario:</label>
+      <input type="number" id="precio" [(ngModel)]="producto.precio_unitario" name="precio" min="0" required>
+    </div>
+
+    <div class="form-group">
+      <label for="cantidad">Cantidad:</label>
+      <input type="number" id="cantidad" [(ngModel)]="producto.cantidad" name="cantidad" min="0" required>
+    </div>
+
+    <div class="form-group">
+      <label for="unidad">Unidad de Venta:</label>
+      <select id="unidad" [(ngModel)]="producto.unidad_venta" name="unidad" required>
+        <option value="unidad">Unidad</option>
+        <option value="kg">Kilogramo</option>
+        <option value="litro">Litro</option>
+        <option value="metro">Metro</option>
+      </select>
+    </div>
+
+    <button type="submit" class="btn-submit">Crear Producto</button>
+  </form>
+
+  <h3>Lista de Productos</h3>
+  <table *ngIf="productos.length > 0">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Precio Unitario</th>
+        <th>Stock Actual</th>
+        <th>Unidad de Venta</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let prod of productos">
+        <td>{{ prod.nombre }}</td>
+        <td>${{ prod.precio_unitario | number:'1.0-0' }}</td>
+        <td>{{ prod.stock_actual }}</td>
+        <td>{{ prod.unidad_venta }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="productos.length === 0">No hay productos registrados</p>
+</div>
